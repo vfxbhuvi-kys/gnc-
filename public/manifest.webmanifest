@@ -3,7 +3,7 @@
   "short_name": "GNC",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f5f7fb",
-  "theme_color": "#2e3794",
+  "background_color": "#0a0c1f",
+  "theme_color": "#0a0c1f",
   "icons": [{ "src": "/logo.png", "sizes": "447x447", "type": "image/png" }]
 }

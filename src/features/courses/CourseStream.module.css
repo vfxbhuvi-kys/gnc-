@@ -1,0 +1,27 @@
+.header {
+  margin-bottom: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-field-line);
+}
+
+.header p {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.courses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.courses li {
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-surface);
+  border-radius: var(--radius-field);
+  box-shadow: var(--shadow-card);
+  font-size: var(--text-sm);
+}

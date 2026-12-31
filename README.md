@@ -5,7 +5,7 @@ An app for Guru Nanak College parents and students, in English and Tamil.
 ## Status
 
 The screens are built and run on sample data. There is no backend yet: sign-in
-accepts any details in the right format, and forms do not send anything.
+accepts any register number and password, and forms do not send anything.
 
 ## Who can see what
 
@@ -13,12 +13,12 @@ accepts any details in the right format, and forms do not send anything.
 | ------------------------------------------- | -------------------------------------- |
 | Home, events and notices, admissions        | Attendance, marks, timetable, messages |
 | Departments, gallery, achievements, contact | Private complaint, profile             |
-|                                             | Parent-teacher meeting (parents only)  |
+|                                             | Parent-teacher meeting                 |
 
 ## Tech stack
 
 TypeScript, React, React Router, Vite, CSS modules, Vitest, ESLint and Prettier.
-UI libraries: Base UI (bottom sheet), input-otp, NumberFlow, Sonner and Lucide icons.
+UI libraries: Base UI (bottom sheet), NumberFlow, Sonner and Lucide icons.
 
 ## Getting started
 
@@ -73,13 +73,13 @@ The app opens on the get-started page (`/en`); the college home is `/en/home`.
 ## To confirm with the college
 
 - The 75% attendance minimum.
-- Real courses, departments, phone numbers and notices.
+- The course lists (entered from the college's list), phone numbers and notices.
 - The Tamil wording, checked by a fluent reader.
 - Where attendance and marks are recorded today.
 
 ## Next
 
 1. Try the screens on phones and collect changes.
-2. Backend: database, mobile OTP sign-in and access rules.
+2. Backend: database, register number and password sign-in and access rules.
 3. Staff attendance entry and office uploads.
 4. Absence and result alerts.

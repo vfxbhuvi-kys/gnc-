@@ -1,13 +1,13 @@
 import type { FormEvent } from 'react';
+import { Link } from 'react-router';
 import { toast } from 'sonner';
 import { Card } from '../../components/Card';
 import { Field } from '../../components/Field';
 import styles from '../../components/ui.module.css';
-import { courses } from '../../data/college';
 import { useLanguage } from '../../i18n/useLanguage';
 
 export function AdmissionsPage() {
-  const { t, pick } = useLanguage();
+  const { t, link } = useLanguage();
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -18,13 +18,7 @@ export function AdmissionsPage() {
     <>
       <h1>{t('admissions')}</h1>
 
-      <Card title={t('courses')}>
-        <ul>
-          {courses.map((course) => (
-            <li key={course.en}>{pick(course)}</li>
-          ))}
-        </ul>
-      </Card>
+      <Link to={link('departments')}>{t('allCourses')}</Link>
 
       <Card title={t('enquiry')}>
         <form onSubmit={handleSubmit}>

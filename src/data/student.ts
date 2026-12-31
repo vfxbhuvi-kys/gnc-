@@ -81,13 +81,13 @@ export const meeting = {
   venue: { en: 'Seminar hall', ta: 'கருத்தரங்கக் கூடம்' },
 };
 
-export const messages = {
-  parent: {
+export const messages = [
+  {
     en: 'Please check this month’s attendance.',
     ta: 'இந்த மாத வருகையைப் பார்க்கவும்.',
   },
-  student: {
+  {
     en: 'Submit your lab record by Friday.',
     ta: 'ஆய்வகப் பதிவேட்டை வெள்ளிக்கிழமைக்குள் ஒப்படைக்கவும்.',
   },
-};
+];

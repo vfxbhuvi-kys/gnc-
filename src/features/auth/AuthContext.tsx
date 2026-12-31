@@ -8,7 +8,7 @@ function readStoredUser(): User | null {
   return stored ? (JSON.parse(stored) as User) : null;
 }
 
-/** Preview sign-in only. Real OTP checking belongs to the backend. */
+/** Preview sign-in only. Real password checking belongs to the backend. */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState(readStoredUser);
 

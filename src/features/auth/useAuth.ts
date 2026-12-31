@@ -1,7 +1,6 @@
 import { createContext, useContext } from 'react';
 
-export type Role = 'parent' | 'student';
-export type User = { role: Role; registerNumber: string };
+export type User = { registerNumber: string };
 
 type Auth = {
   user: User | null;
