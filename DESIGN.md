@@ -1,18 +1,18 @@
 ---
 name: GNC College App
-description: A clear blue-and-white college app for parents and students.
+description: A dark college app with a purple glow, for parents and students.
 colors:
-  primary: '#2e3794'
-  primary-strong: '#232a75'
-  primary-soft: '#e9ebf7'
-  ground: '#f5f7fb'
-  surface: '#ffffff'
-  ink: '#111827'
-  muted: '#4b5563'
-  line: '#e5e7eb'
-  field-line: '#6b7280'
-  error: '#b91c1c'
-  success: '#166534'
+  primary: '#7a45c4'
+  primary-strong: '#6b35b5'
+  primary-soft: '#33244f'
+  accent: '#d3a6f5'
+  ground: '#0a0c1f'
+  surface: '#1d1d26'
+  ink: '#ffffff'
+  muted: '#b9bdd8'
+  field-line: '#7c7f96'
+  error: '#fca5a5'
+  success: '#86efac'
 typography:
   headline:
     fontFamily: 'Inter Variable, Noto Sans Tamil Variable, system-ui, sans-serif'
@@ -36,7 +36,7 @@ spacing:
 components:
   button-primary:
     backgroundColor: '{colors.primary}'
-    textColor: '{colors.surface}'
+    textColor: '{colors.ink}'
     rounded: '{rounded.pill}'
     height: '48px'
   card:
@@ -55,9 +55,11 @@ family should see attendance first and reach anything else in one tap.
 
 ## Colors
 
-The blue of the college logo carries the header and every action. The logo
-(`public/logo.png`) is used as supplied, never redrawn or recoloured. Red and green only report status,
-always with words or a mark beside them.
+One dark theme on every screen: a night ground, a purple glow at the top
+(`--glow`) and dark tiles. Purple fills buttons; the light purple `--color-accent`
+is for links, focus rings, meters and the current page in the bottom bar. The
+logo (`public/logo.png`) is used as supplied, never redrawn or recoloured. Red
+and green only report status, always with words or a mark beside them.
 
 ## Typography
 
@@ -66,12 +68,13 @@ more line height.
 
 ## Layout
 
-One column, at most 40rem, with a fixed bottom tab bar. The blue header runs on
-behind the first card of the dashboard.
+One column, at most 40rem, with a floating frosted-glass bottom bar: icons
+only, a light purple pill that slides to the current page and a round blue "more"
+button in the middle.
 
 ## Elevation & Depth
 
-White cards on a pale ground with one soft shadow: `0 1px 3px rgb(17 24 39 / 0.12)`.
+Dark tiles on the night ground with one soft shadow: `0 1px 3px rgb(0 0 0 / 0.4)`.
 
 ## Shapes
 

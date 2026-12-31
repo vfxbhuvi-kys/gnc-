@@ -1,21 +1,26 @@
+/* The round blue button in the middle of the menu. */
 .trigger {
   display: grid;
   flex: 1;
-  justify-items: center;
-  align-content: start;
-  gap: var(--space-2xs);
-  padding: var(--space-xs) 2px;
+  place-items: center;
   border: 0;
+  padding: 0;
   background: none;
-  color: var(--color-muted);
-  font-size: var(--text-xs);
   cursor: pointer;
 }
 
 .trigger svg {
-  width: 52px;
-  height: 28px;
-  padding: 3px 0;
+  width: 56px;
+  height: 56px;
+  padding: 14px;
+  background: linear-gradient(160deg, var(--color-primary), var(--color-primary-strong));
+  border-radius: var(--radius-pill);
+  color: var(--color-on-primary);
+  transition: rotate var(--dur-long) var(--ease-spring);
+}
+
+.trigger[data-popup-open] svg {
+  rotate: 45deg;
 }
 
 .backdrop {

@@ -14,6 +14,7 @@ const collegeLinks = [
 ];
 
 const familyLinks = [
+  pages.meeting,
   pages.timetable,
   pages.complaint,
   pages.profile,
@@ -26,15 +27,13 @@ export function MoreSheet() {
   const { t } = useLanguage();
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
-  const parentLinks = user?.role === 'parent' ? [pages.meeting] : [];
-  const links = user ? [...parentLinks, ...familyLinks, ...collegeLinks] : collegeLinks;
+  const links = user ? [...familyLinks, ...collegeLinks] : collegeLinks;
   const { icon: Icon, label } = pages.more;
 
   return (
     <Drawer.Root open={open} onOpenChange={setOpen}>
-      <Drawer.Trigger className={styles.trigger}>
-        <Icon aria-hidden="true" size={22} />
-        {t(label)}
+      <Drawer.Trigger className={styles.trigger} aria-label={t(label)}>
+        <Icon aria-hidden="true" />
       </Drawer.Trigger>
       <Drawer.Portal>
         <Drawer.Backdrop className={styles.backdrop} />

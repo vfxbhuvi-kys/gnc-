@@ -5,9 +5,10 @@ import { useAuth } from '../features/auth/useAuth';
 import { useLanguage } from '../i18n/useLanguage';
 import styles from './Layout.module.css';
 import { MoreSheet } from './MoreSheet';
-import { pages } from './pages';
+import { pages, type PageLink } from './pages';
 
-const visitorMenu = [pages.home, pages.events, pages.admissions];
+// Two links on each side of the round button in the middle.
+const visitorMenu = [pages.home, pages.events, pages.admissions, pages.contact];
 const familyMenu = [pages.dashboard, pages.attendance, pages.marks, pages.messages];
 
 export function Layout() {
@@ -22,6 +23,14 @@ export function Layout() {
     document.documentElement.lang = language;
     window.scrollTo(0, 0);
   }, [language, pathname]);
+
+  function menuLink({ page, label, icon: Icon }: PageLink) {
+    return (
+      <NavLink key={page} to={link(page)} aria-label={t(label)} end>
+        <Icon aria-hidden="true" size={24} />
+      </NavLink>
+    );
+  }
 
   // An address without a known language, such as /events, gets the English one.
   if (params.language !== language) {
@@ -53,16 +62,13 @@ export function Layout() {
       </main>
 
       <nav className={styles.menu}>
-        {menu.map(({ page, label, icon: Icon }) => (
-          <NavLink key={label} to={link(page)} end>
-            <Icon aria-hidden="true" size={22} />
-            {t(label)}
-          </NavLink>
-        ))}
+        <span className={styles.highlight} />
+        {menu.slice(0, 2).map(menuLink)}
         <MoreSheet />
+        {menu.slice(2).map(menuLink)}
       </nav>
 
-      <Toaster position="top-center" theme="light" />
+      <Toaster position="top-center" theme="dark" />
     </div>
   );
 }

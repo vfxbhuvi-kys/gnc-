@@ -1,3 +1,4 @@
+import { MousePointer2 } from 'lucide-react';
 import { Link, Navigate, useLocation, useParams } from 'react-router';
 import { pages } from '../../components/pages';
 import { useAuth } from '../../features/auth/useAuth';
@@ -18,29 +19,30 @@ export function WelcomePage() {
 
   return (
     <main className={styles.screen} lang={language}>
-      <div className={styles.intro}>
-        <header className={styles.header}>
-          <span>{t('collegeName')}</span>
-          <Link to={language === 'en' ? '/ta' : '/en'}>{t('switchLanguage')}</Link>
-        </header>
-        <img
-          className={styles.logo}
-          src="/logo.png"
-          alt={t('collegeName')}
-          width="112"
-          height="112"
-        />
-        <h1>{t('startTitle')}</h1>
+      <header className={styles.header}>
+        <img src="/logo.png" alt={t('collegeName')} width="72" height="72" />
+        <Link to={language === 'en' ? '/ta' : '/en'}>{t('switchLanguage')}</Link>
+      </header>
+
+      <div className={styles.stage}>
+        <ul className={styles.cards}>
+          {features.map(({ page, label, icon: Icon }) => (
+            <li key={page} data-page={page}>
+              <span>{t(label)}</span>
+              <Icon aria-hidden="true" strokeWidth={1.5} />
+            </li>
+          ))}
+        </ul>
+        <p className={styles.badge} aria-hidden="true">
+          <MousePointer2 size={20} />
+          <span>GNC</span>
+        </p>
       </div>
 
-      <ul className={styles.features}>
-        {features.map(({ page, label, icon: Icon }) => (
-          <li key={page} data-page={page}>
-            <Icon aria-hidden="true" size={20} />
-            {t(label)}
-          </li>
-        ))}
-      </ul>
+      <div className={styles.intro}>
+        <h1>{t('startTitle')}</h1>
+        <p>{t('startText')}</p>
+      </div>
 
       <div className={styles.actions}>
         <Link to={link(user ? 'dashboard' : 'home')} className={styles.start}>

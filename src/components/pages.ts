@@ -8,9 +8,9 @@ import {
   GraduationCap,
   Home,
   Images,
-  LayoutGrid,
   MessageCircle,
   Phone,
+  Plus,
   ShieldAlert,
   User,
   Users,
@@ -37,5 +37,5 @@ export const pages = {
   meeting: { page: 'meeting', label: 'meeting', icon: Users },
   complaint: { page: 'complaint', label: 'complaint', icon: ShieldAlert },
   profile: { page: 'profile', label: 'profile', icon: User },
-  more: { page: 'more', label: 'more', icon: LayoutGrid },
+  more: { page: 'more', label: 'more', icon: Plus },
 } satisfies Record<string, PageLink>;

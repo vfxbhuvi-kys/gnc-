@@ -25,6 +25,7 @@ export function AppRoutes() {
       <Route path="/" element={<Navigate to="/en" replace />} />
       <Route path="/:language">
         <Route index element={<WelcomePage />} />
+        <Route path="sign-in" element={<SignInPage />} />
         <Route element={<Layout />}>
           <Route path="home" element={<HomePage />} />
           <Route path="events" element={<EventsPage />} />
@@ -33,7 +34,6 @@ export function AppRoutes() {
           <Route path="gallery" element={<GalleryPage />} />
           <Route path="achievements" element={<AchievementsPage />} />
           <Route path="contact" element={<ContactPage />} />
-          <Route path="sign-in" element={<SignInPage />} />
 
           <Route element={<RequireAuth />}>
             <Route path="dashboard" element={<DashboardPage />} />
@@ -43,9 +43,7 @@ export function AppRoutes() {
             <Route path="messages" element={<MessagesPage />} />
             <Route path="complaint" element={<ComplaintPage />} />
             <Route path="profile" element={<ProfilePage />} />
-            <Route element={<RequireAuth role="parent" />}>
-              <Route path="meeting" element={<MeetingPage />} />
-            </Route>
+            <Route path="meeting" element={<MeetingPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to=".." relative="path" replace />} />

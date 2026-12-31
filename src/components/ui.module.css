@@ -80,7 +80,7 @@
   padding: 14px;
   background: var(--color-primary-soft);
   border-radius: var(--radius-pill);
-  color: var(--color-primary-strong);
+  color: var(--color-accent);
 }
 
 .tiles a:hover svg {
@@ -109,7 +109,7 @@
 }
 
 .hero[data-tone='attendance'] :focus-visible {
-  outline-color: var(--color-primary);
+  outline-color: var(--color-accent);
 }
 
 .figure {
@@ -130,7 +130,7 @@
 .meter > span {
   display: block;
   height: 100%;
-  background: var(--color-primary);
+  background: var(--color-accent);
   border-radius: var(--radius-pill);
 }
 
@@ -206,8 +206,8 @@
 
 .hero .button {
   margin-top: var(--space-md);
-  background: var(--color-surface);
-  color: var(--color-primary-strong);
+  background: var(--color-ink);
+  color: var(--color-night);
 }
 
 .table {
