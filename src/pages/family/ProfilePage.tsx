@@ -1,18 +1,18 @@
 import { Card } from '../../components/Card';
 import { student } from '../../data/student';
-import { useAuth } from '../../features/auth/useAuth';
+import { ChangePasswordForm } from '../../features/auth/ChangePasswordForm';
 import { useLanguage } from '../../i18n/useLanguage';
 
 export function ProfilePage() {
   const { t, pick } = useLanguage();
-  const { user } = useAuth();
 
   return (
     <>
       <h1>{t('profile')}</h1>
+
       <Card title={pick(student.name)}>
         <p>
-          {t('registerNumber')}: {user?.registerNumber}
+          {t('registerNumber')}: {student.registerNumber}
         </p>
         <p>
           {t('department')}: {pick(student.department)}
@@ -20,6 +20,10 @@ export function ProfilePage() {
         <p>
           {t('semester')}: {student.semester}
         </p>
+      </Card>
+
+      <Card title={t('changePassword')}>
+        <ChangePasswordForm />
       </Card>
     </>
   );

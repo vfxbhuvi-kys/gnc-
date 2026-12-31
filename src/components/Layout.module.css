@@ -22,8 +22,11 @@
   color: inherit;
 }
 
-/* The two actions stay on one line; the college name may wrap. */
+/* Language and sign-in actions stay on one line; the college name may wrap. */
 .header > :not(.brand) {
+  font-family: var(--font-handwritten);
+  font-size: var(--text-md);
+  text-decoration: none;
   white-space: nowrap;
 }
 
@@ -57,13 +60,25 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-md);
-  padding: var(--space-md) var(--space-md) 7rem;
+  padding: var(--space-md) var(--space-md) 10.5rem;
 }
 
 .sample {
   color: var(--color-muted);
   font-size: var(--text-xs);
   text-align: center;
+}
+
+/* The chat helper, floating above the right end of the bottom bar. */
+.assistant {
+  position: fixed;
+  right: max(var(--space-md), calc(50% - 12rem));
+  bottom: calc(6rem + env(safe-area-inset-bottom));
+  z-index: var(--z-sticky);
+  display: block;
+  border-radius: var(--radius-pill);
+  /* A shadow that follows the logo's shape, not a circle behind it. */
+  filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.5));
 }
 
 /* A floating bar of frosted glass. */
@@ -133,4 +148,9 @@
 .menu:has(a:nth-of-type(4):global(.active)) .highlight {
   opacity: 1;
   translate: 400%;
+}
+
+/* The Tamil college name is long. */
+.header .brand:lang(ta) {
+  font-size: var(--text-xs);
 }

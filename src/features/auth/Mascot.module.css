@@ -1,0 +1,15 @@
+.mascot {
+  width: 100%;
+  max-width: 20rem;
+  margin: 0 auto;
+}
+
+.float {
+  animation: float 3s ease-in-out 2 alternate;
+}
+
+@keyframes float {
+  to {
+    translate: 0 -8px;
+  }
+}

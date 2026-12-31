@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation, useParams } from 'react-router';
 import { Toaster } from 'sonner';
+import { BotFace } from '../features/assistant/BotFace';
 import { useAuth } from '../features/auth/useAuth';
 import { useLanguage } from '../i18n/useLanguage';
 import styles from './Layout.module.css';
@@ -60,6 +61,14 @@ export function Layout() {
         <Outlet />
         <p className={styles.sample}>{t('sampleNotice')}</p>
       </main>
+
+      <Link
+        to={link('assistant')}
+        className={styles.assistant}
+        aria-label={t('assistant')}
+      >
+        <BotFace size={56} />
+      </Link>
 
       <nav className={styles.menu}>
         <span className={styles.highlight} />

@@ -31,11 +31,24 @@ export const achievements: { id: string; title: LocalizedText }[] = [
   },
 ];
 
-export const galleryAlbums: { id: string; title: LocalizedText }[] = [
-  { id: 'campus', title: { en: 'Campus', ta: 'வளாகம்' } },
-  { id: 'cultural', title: { en: 'Cultural fest', ta: 'கலை விழா' } },
-  { id: 'sports', title: { en: 'Sports day', ta: 'விளையாட்டு விழா' } },
-  { id: 'convocation', title: { en: 'Convocation', ta: 'பட்டமளிப்பு விழா' } },
+// Drawings stand in until the college gives its own photos.
+export const galleryAlbums: { id: string; title: LocalizedText; image: string }[] = [
+  { id: 'campus', title: { en: 'Campus', ta: 'வளாகம்' }, image: '/gallery/campus.jpg' },
+  {
+    id: 'cultural',
+    title: { en: 'Cultural fest', ta: 'கலை விழா' },
+    image: '/gallery/cultural.svg',
+  },
+  {
+    id: 'sports',
+    title: { en: 'Sports day', ta: 'விளையாட்டு விழா' },
+    image: '/gallery/sports.svg',
+  },
+  {
+    id: 'convocation',
+    title: { en: 'Convocation', ta: 'பட்டமளிப்பு விழா' },
+    image: '/gallery/convocation.svg',
+  },
 ];
 
 export const officePhone = '044 0000 0000';

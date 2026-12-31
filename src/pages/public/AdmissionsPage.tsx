@@ -1,17 +1,24 @@
 import type { FormEvent } from 'react';
-import { Link } from 'react-router';
+import { Link, Navigate } from 'react-router';
 import { toast } from 'sonner';
 import { Card } from '../../components/Card';
 import { Field } from '../../components/Field';
 import styles from '../../components/ui.module.css';
+import { useAuth } from '../../features/auth/useAuth';
 import { useLanguage } from '../../i18n/useLanguage';
 
 export function AdmissionsPage() {
   const { t, link } = useLanguage();
+  const { user } = useAuth();
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
     toast(t('notSent'));
+  }
+
+  // Signed-in families have already joined.
+  if (user) {
+    return <Navigate to={link('dashboard')} replace />;
   }
 
   return (

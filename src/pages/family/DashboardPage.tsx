@@ -20,21 +20,19 @@ export function DashboardPage() {
   const isLow = percent < MINIMUM_PERCENT;
   const [nextExam] = exams;
   const name = pick(student.name);
-  const [firstName] = name.split(' ');
 
   return (
     <>
-      <Link to={link('profile')} className={styles.avatar} aria-label={t('profile')}>
-        {name.charAt(0)}
-      </Link>
-
       <div className={styles.greeting}>
         <h1>
-          {t('hello')} <span>{firstName}</span>
+          {t('greeting')}
           <br />
-          {t('helpPrompt')}
+          <span>{name}</span>
         </h1>
         <p>{pick(student.department)}</p>
+        <p>
+          {t('registerNumber')}: {student.registerNumber}
+        </p>
       </div>
 
       <div className={styles.tiles}>

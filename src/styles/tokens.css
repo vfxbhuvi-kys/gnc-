@@ -25,7 +25,9 @@
     transparent
   );
 
-  --font-body: 'Inter Variable', 'Noto Sans Tamil Variable', system-ui, sans-serif;
+  --font-body: 'Outfit Variable', 'Noto Sans Tamil Variable', system-ui, sans-serif;
+  --font-handwritten: 'Kavivanar', cursive;
+  --font-greeting: 'Playfair Display Variable', 'Noto Serif Tamil Variable', serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;

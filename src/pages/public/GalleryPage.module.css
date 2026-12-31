@@ -1,0 +1,12 @@
+.picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-field);
+}
+
+/* The campus photo from the college website is a darkened banner. */
+.picture[src$='.jpg'] {
+  filter: brightness(1.5);
+}

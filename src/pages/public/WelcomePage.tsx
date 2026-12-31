@@ -48,7 +48,6 @@ export function WelcomePage() {
         <Link to={link(user ? 'dashboard' : 'home')} className={styles.start}>
           {t('getStarted')}
         </Link>
-        {!user && <Link to={link('sign-in')}>{t('signIn')}</Link>}
       </div>
     </main>
   );

@@ -1,36 +1,24 @@
-.avatar {
-  display: grid;
-  justify-self: end;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  background: var(--color-accent);
-  border-radius: var(--radius-pill);
-  color: var(--color-night);
-  font-size: var(--text-xl);
-  font-weight: 700;
-  text-decoration: none;
-}
-
 .greeting {
-  padding-block: var(--space-xs) var(--space-xl);
+  padding-block: var(--space-xl);
 }
 
 .greeting h1 {
-  font-size: clamp(2rem, 9vw, 2.5rem);
-  font-weight: 600;
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-greeting);
+  font-style: italic;
+  font-size: clamp(2.25rem, 11vw, 3rem);
+  letter-spacing: 0;
+  line-height: 1.25;
 }
 
+/* Tamil words are longer, so they are set smaller. */
 .greeting:lang(ta) h1 {
   font-size: var(--text-2xl);
+  line-height: 1.6;
 }
 
 .greeting h1 span {
   color: var(--color-accent);
-}
-
-.greeting p {
-  margin-top: var(--space-xs);
 }
 
 .tiles {
@@ -116,7 +104,6 @@
 }
 
 .tiles a:focus-visible,
-.message:focus-visible,
-.avatar:focus-visible {
+.message:focus-visible {
   outline-color: var(--color-accent);
 }

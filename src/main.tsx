@@ -1,5 +1,9 @@
-import '@fontsource-variable/inter';
+import '@fontsource-variable/outfit';
 import '@fontsource-variable/noto-sans-tamil';
+import '@fontsource/kavivanar';
+// Serif, for the greeting after sign-in only.
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import '@fontsource-variable/noto-serif-tamil';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';

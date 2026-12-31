@@ -7,6 +7,7 @@ import styles from './MoreSheet.module.css';
 import { pages } from './pages';
 
 const collegeLinks = [
+  pages.results,
   pages.departments,
   pages.gallery,
   pages.achievements,
@@ -14,15 +15,18 @@ const collegeLinks = [
 ];
 
 const familyLinks = [
-  pages.meeting,
-  pages.timetable,
-  pages.complaint,
   pages.profile,
+  pages.attendance,
+  pages.marks,
+  pages.backlogs,
+  pages.timetable,
+  pages.messages,
+  pages.meeting,
+  pages.complaint,
   pages.events,
-  pages.admissions,
 ];
 
-/** The last menu item: the remaining pages, in a sheet that slides up. */
+/** The round middle button: every page, in a sheet that slides up. */
 export function MoreSheet() {
   const { t } = useLanguage();
   const { user } = useAuth();

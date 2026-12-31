@@ -1,0 +1,69 @@
+/* A dark pill with a grid of glowing dots and a light passing over the word. */
+.thinking {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+  background: #000;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+  font-weight: 600;
+}
+
+.dots {
+  display: grid;
+  grid-template-columns: repeat(7, 3px);
+  gap: 1px;
+}
+
+.dots i {
+  width: 3px;
+  height: 3px;
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 4px var(--color-primary);
+  opacity: 0.15;
+  animation: ripple 1.2s ease-in-out infinite;
+}
+
+.label {
+  background: linear-gradient(
+      100deg,
+      var(--color-field-line) 35%,
+      var(--color-accent) 45%,
+      var(--color-ink) 50%,
+      var(--color-field-line) 65%
+    )
+    0 0 / 250% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: shine 1.6s linear infinite;
+}
+
+@keyframes ripple {
+  35% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes shine {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots i,
+  .label {
+    animation: none;
+  }
+}

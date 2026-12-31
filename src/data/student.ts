@@ -6,6 +6,7 @@ import type { LocalizedText } from '../i18n/types';
 
 export const student = {
   name: { en: 'Priya Ramesh', ta: 'பிரியா ரமேஷ்' },
+  registerNumber: '2513141033100',
   department: { en: 'B.Sc Computer Science', ta: 'பி.எஸ்சி கணினி அறிவியல்' },
   classTeacher: { en: 'Mrs. Kavitha', ta: 'திருமதி கவிதா' },
   semester: 4,
@@ -67,6 +68,39 @@ export const todaysClasses: { startsAt: string; subject: LocalizedText }[] = [
   { startsAt: '11:15', subject: { en: 'Operating Systems', ta: 'இயக்கு அமைப்புகள்' } },
   { startsAt: '12:15', subject: { en: 'Tamil', ta: 'தமிழ்' } },
   { startsAt: '14:00', subject: { en: 'Library', ta: 'நூலகம்' } },
+];
+
+// Start times of the five periods, the same every day.
+const periods = ['09:00', '10:00', '11:15', '12:15', '14:00'];
+
+const [ds, db, os] = subjects.map((subject) => subject.name);
+const tamil = { en: 'Tamil', ta: 'தமிழ்' };
+const english = { en: 'English', ta: 'ஆங்கிலம்' };
+const lab = { en: 'Computer lab', ta: 'கணினி ஆய்வகம்' };
+const library = { en: 'Library', ta: 'நூலகம்' };
+
+function classesFor(names: LocalizedText[]) {
+  return names.map((subject, index) => ({ startsAt: periods[index], subject }));
+}
+
+export const weeklyTimetable = [
+  {
+    day: { en: 'Monday', ta: 'திங்கள்' },
+    classes: classesFor([db, ds, english, os, lab]),
+  },
+  {
+    day: { en: 'Tuesday', ta: 'செவ்வாய்' },
+    classes: classesFor([os, tamil, ds, db, library]),
+  },
+  {
+    day: { en: 'Wednesday', ta: 'புதன்' },
+    classes: classesFor([ds, os, db, lab, lab]),
+  },
+  {
+    day: { en: 'Thursday', ta: 'வியாழன்' },
+    classes: classesFor([english, db, os, ds, tamil]),
+  },
+  { day: { en: 'Friday', ta: 'வெள்ளி' }, classes: todaysClasses },
 ];
 
 export const exams = [

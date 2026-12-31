@@ -15,12 +15,12 @@ colors:
   success: '#86efac'
 typography:
   headline:
-    fontFamily: 'Inter Variable, Noto Sans Tamil Variable, system-ui, sans-serif'
+    fontFamily: 'Outfit Variable, Noto Sans Tamil Variable, system-ui, sans-serif'
     fontSize: '1.75rem'
     fontWeight: 700
     lineHeight: 1.25
   body:
-    fontFamily: 'Inter Variable, Noto Sans Tamil Variable, system-ui, sans-serif'
+    fontFamily: 'Outfit Variable, Noto Sans Tamil Variable, system-ui, sans-serif'
     fontSize: '1rem'
     fontWeight: 400
     lineHeight: 1.5
@@ -61,9 +61,13 @@ is for links, focus rings, meters and the current page in the bottom bar. The
 logo (`public/logo.png`) is used as supplied, never redrawn or recoloured. Red
 and green only report status, always with words or a mark beside them.
 
+Sign-in shows an original robot drawing over the glow, then a dark sheet with
+both fields in one card.
+
 ## Typography
 
-Inter with Noto Sans Tamil. Sentence case. Tamil gets a smaller heading size and
+Outfit with Noto Sans Tamil. Only the greeting after sign-in is serif: Playfair
+Display italic, with Noto Serif Tamil. The header actions use Kavivanar. Sentence case. Tamil gets a smaller heading size and
 more line height.
 
 ## Layout
