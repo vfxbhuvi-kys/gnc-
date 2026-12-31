@@ -1,0 +1,10 @@
+node_modules
+dist
+.env*
+
+# Local tools and their working files
+.claude/skills/
+skills-lock.json
+.hallmark/
+.impeccable/mocks/
+.impeccable/questions/

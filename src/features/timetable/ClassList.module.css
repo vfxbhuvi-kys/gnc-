@@ -1,0 +1,25 @@
+.classes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.classes li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+}
+
+.classes li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.classes time {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.classes span {
+  font-weight: 500;
+}

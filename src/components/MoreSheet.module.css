@@ -1,0 +1,71 @@
+.trigger {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-2xs);
+  padding: var(--space-xs) 2px;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.trigger svg {
+  width: 52px;
+  height: 28px;
+  padding: 3px 0;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--color-scrim);
+  transition: opacity var(--dur-short);
+}
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 40rem;
+  max-height: 85dvh;
+  overflow-y: auto;
+  padding: var(--space-sm) var(--space-md)
+    calc(var(--space-lg) + env(safe-area-inset-bottom));
+  background: var(--color-ground);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  transform: translateY(var(--drawer-swipe-movement-y, 0));
+  transition: transform var(--dur-long) var(--ease-out);
+}
+
+.sheet[data-swiping] {
+  transition: none;
+}
+
+.sheet[data-starting-style],
+.sheet[data-ending-style] {
+  transform: translateY(100%);
+}
+
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.handle {
+  width: 40px;
+  height: 4px;
+  margin: 0 auto var(--space-sm);
+  background: var(--color-field-line);
+  border-radius: var(--radius-pill);
+}

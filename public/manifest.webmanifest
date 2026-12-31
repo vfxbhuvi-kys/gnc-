@@ -1,0 +1,9 @@
+{
+  "name": "Guru Nanak College",
+  "short_name": "GNC",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2e3794",
+  "icons": [{ "src": "/logo.png", "sizes": "447x447", "type": "image/png" }]
+}

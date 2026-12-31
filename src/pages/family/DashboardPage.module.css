@@ -1,0 +1,11 @@
+/* The header's blue carries on behind the attendance card. */
+.greeting {
+  margin: calc(-1 * var(--space-md)) calc(-1 * var(--space-md)) 0;
+  padding: var(--space-2xs) var(--space-md) 4rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.greeting + * {
+  margin-top: -4rem;
+}
