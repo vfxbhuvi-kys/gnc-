@@ -49,21 +49,77 @@ Open http://localhost:5173. The Tamil version is at http://localhost:5173/ta.
 | `npm run check`  | Formatting, lint, types and tests |
 | `npm run build`  | Type check and build for release  |
 
-## Folder structure
+## 🗂️ Folder structure
 
-    public/             logo and gallery pictures
-    src/
-      pages/public/     pages anyone can open
-      pages/family/     pages that need sign-in
-      features/         logic and parts for one topic (auth, attendance,
-                        marks, results, timetable, assistant and others)
-      components/       parts shared by several pages
-      i18n/             English and Tamil wording
-      data/             sample data
-      styles/           colours, fonts and base styles
+```text
+gnc-college-app/
+├── 📂 src/
+│   ├── 📄 main.tsx              # Starts the app
+│   ├── 📄 routes.tsx            # Every page address
+│   │
+│   ├── 📂 pages/                # Screens only
+│   │   ├── 🔓 public/           # Open to everyone: home, results, sign-in
+│   │   └── 🔒 family/           # Needs sign-in: dashboard, marks, timetable
+│   │
+│   ├── 🧩 features/             # Logic and parts for one topic
+│   │   ├── assistant/           # Chat helper
+│   │   ├── attendance/          # Percentage and classes needed
+│   │   ├── auth/                # Sign-in, password change
+│   │   ├── courses/             # UG and PG course lists
+│   │   ├── marks/               # Marks and GPA
+│   │   ├── notices/             # Notice list
+│   │   ├── results/             # Result search
+│   │   └── timetable/           # Class list
+│   │
+│   ├── 🧱 components/           # Shared by several pages
+│   ├── 🔤 i18n/                 # English and Tamil wording
+│   ├── 🗃️ data/                 # Sample data
+│   │   ├── college.ts
+│   │   ├── courses.ts
+│   │   └── student.ts
+│   │
+│   └── 🎨 styles/
+│       ├── global.css           # Base styles
+│       └── tokens.css           # Colours, fonts and spacing
+│
+├── 🌐 public/                   # Logo and gallery pictures
+├── ⚙️ package.json
+├── ⚙️ tsconfig.json
+└── ⚙️ vite.config.ts
+```
 
-A page reads data and arranges components. Calculations live in `features/`,
-with tests beside them.
+## 🔗 How the folders are related
+
+Data → Features → Pages → Routes
+
+```text
+┌───────────────────┐
+│  1. DATA          │  ← Sample data and wording
+│  src/data, i18n   │
+└─────────┬─────────┘
+          │ used by
+          ↓
+┌───────────────────┐
+│  2. BUILDING      │  ← Calculations, tests and shared parts
+│  src/features     │
+│  src/components   │
+└─────────┬─────────┘
+          │ used by
+          ↓
+┌───────────────────┐
+│  3. PAGES         │  ← Arrange the parts into screens
+│  src/pages        │
+└─────────┬─────────┘
+          │ listed in
+          ↓
+┌───────────────────┐
+│  4. ROUTES        │  ← Give each page its address
+│  src/routes.tsx   │
+└───────────────────┘
+```
+
+Calculations live in `features/`, with tests beside them. When the backend is
+added, it replaces the sample data.
 
 ## Adding a page
 
